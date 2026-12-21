@@ -1,126 +1,30 @@
 # Healthcare Backend API
 
-This project is a backend API for managing patients, doctors, and their assignments. It was built as part of the WhatBytes Backend Developer Intern assignment.
+**WhatBytes internship assignment** · Django REST Framework · PostgreSQL · JWT
 
-The API provides user authentication, patient management, doctor management, and patient-doctor mapping using Django REST Framework and PostgreSQL.
+Register a user, create patient and doctor records, then link doctors to patients through a REST API. Use fictional records for local development.
 
-## Tech Stack
+[Setup](#local-setup) · [Endpoints](#api-endpoints) · [Request examples](#request-examples)
 
-- Python
-- Django
-- Django REST Framework
-- PostgreSQL
-- Django REST Framework Simple JWT
-- python-dotenv
-- psycopg2
+## Local setup
 
-## Main Features
-
-- User registration and login
-- JWT based authentication
-- Create, view, update and delete patients
-- Create, view, update and delete doctors
-- Assign doctors to patients
-- View doctors assigned to a particular patient
-- Remove a doctor-patient assignment
-- Basic input validation
-- PostgreSQL database integration
-- Environment variables for database credentials and secret key
-- Protected APIs that require authentication
-
-## Getting Started
-
-### 1. Clone the repository
-
- 
+```sh
 git clone https://github.com/Jaypethad9/WhatBytes-Internship-Assignment.git
-cd WhatBytes-Healthcare-Backend
- 
+cd WhatBytes-Internship-Assignment
+python -m venv .venv
+```
 
-### 2. Create a virtual environment
+Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Create a PostgreSQL database and copy [.env.example](.env.example) to `.env`. Set a local secret key and provide the database name, user, password, host and port.
 
-On Windows:
-
- 
-python -m venv venv
- 
-
-Activate it:
-
- 
-venv\Scripts\activate
- 
-
-### 3. Install the required packages
-
- 
-pip install -r requirements.txt
- 
-
-### 4. Set up PostgreSQL
-
-Create a PostgreSQL database for the project.
-
-For example:
-
- 
-Database name: healthcare_db
-Username: postgres
-Host: localhost
-Port: 5432
- 
-
-### 5. Configure environment variables
-
-Create a `.env` file in the project root.
-
-Use `.env.example` as a reference.
-
-Example:
-
-SECRET_KEY=your-secret-key
-DEBUG=True
-
-DB_NAME=healthcare_db
-DB_USER=postgres
-DB_PASSWORD=your-postgresql-password
-DB_HOST=localhost
-DB_PORT=5432
- 
-
-The `.env` file should not be committed to GitHub.
-
-### 6. Run database migrations
-
- 
+```sh
+python -m pip install -r requirements.txt
 python manage.py migrate
- 
-
-### 7. Start the development server
-
- 
 python manage.py runserver
- 
-
-The API will then be available at:
-
- 
-http://127.0.0.1:8000/
- 
+```
 
 ## Authentication
 
-The API uses JWT authentication.
-
-First, create an account using the registration endpoint. Then log in to receive an access token.
-
-For protected endpoints, add the access token to the request header:
-
- 
-Authorization: Bearer <access_token>
- 
-
-The access token should be used for requests that require authentication.
+Use `http://127.0.0.1:8000` as the base URL. Register and sign in to obtain a token. Send `Authorization: Bearer <access_token>` on protected requests.
 
 ## API Endpoints
 
@@ -164,54 +68,42 @@ The access token should be used for requests that require authentication.
 
 ### Register a User
 
-**POST**
-
- 
-/api/auth/register/
- 
+`POST /api/auth/register/`
 
 Request body:
 
- json
+```json
 {
     "name": "Rahul Sharma",
     "email": "rahul@example.com",
     "password": "Password123"
 }
- 
+```
 
 A successful request creates the user account.
 
 ### Login
 
-**POST**
-
- 
-/api/auth/login/
- 
+`POST /api/auth/login/`
 
 Request body:
 
- json
+```json
 {
     "email": "rahul@example.com",
     "password": "Password123"
 }
- 
+```
 
 The response contains an access token and a refresh token.
 
 ### Create a Patient
 
-**POST**
-
- 
-/api/patients/
- 
+`POST /api/patients/`
 
 Request body:
 
- json
+```json
 {
     "name": "Rahul Patient",
     "age": 28,
@@ -219,65 +111,49 @@ Request body:
     "address": "Pune, Maharashtra",
     "medical_history": "No major medical history"
 }
- 
+```
 
 The patient is automatically linked to the authenticated user who created it.
 
 ### Create a Doctor
 
-**POST**
-
- 
-/api/doctors/
- 
+`POST /api/doctors/`
 
 Request body:
 
- json
+```json
 {
     "name": "Dr. Anjali Shah",
     "specialization": "General Physician",
     "email": "anjali.shah@example.com",
     "phone": "9876543210"
 }
- 
+```
 
 ### Assign a Doctor to a Patient
 
-**POST**
-
- 
-/api/mappings/
- 
+`POST /api/mappings/`
 
 Request body:
 
- json
+```json
 {
     "patient": 2,
     "doctor": 2
 }
- 
+```
 
 This creates an assignment between the selected patient and doctor.
 
 ### Get a Patient's Doctor Mappings
 
-**GET**
-
- 
-/api/mappings/2/
- 
+`GET /api/mappings/2/`
 
 This returns the doctor mappings associated with patient ID `2`.
 
 ### Delete a Mapping
 
-**DELETE**
-
- 
-/api/mappings/3/
- 
+`DELETE /api/mappings/3/`
 
 Here, `3` represents the mapping ID, not the patient or doctor ID.
 
@@ -355,15 +231,11 @@ The following flows were tested:
 
 The Django project was also checked using:
 
- 
-python manage.py check
- 
+`python manage.py check`
 
 and the database migrations were verified using:
 
- 
-python manage.py showmigrations
- 
+`python manage.py showmigrations`
 
 ## Environment Variables
 
@@ -392,4 +264,3 @@ For protected endpoints, a valid JWT access token must be included in the reques
 ## Author
 
 Jay Pethad
-
